@@ -1,0 +1,35 @@
+{{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+<section class="activity-page">
+    <header class="page-heading">
+        <div>
+            <p class="eyebrow">Spatial activity log</p>
+            <h2>Activity heatmap</h2>
+        </div>
+        <p>Based on changeset bounding-box centres.</p>
+    </header>
+
+    <div class="map-controls" aria-label="Heatmap time range">
+        <span>Window</span>
+        <button type="button" data-days="7">7 days</button>
+        <button type="button" data-days="30">30 days</button>
+        <button type="button" data-days="90" class="is-active" aria-pressed="true">90 days</button>
+        <button type="button" data-days="180">180 days</button>
+        <output id="heatmap-count" for="heatmap-range">Loading changesets…</output>
+    </div>
+
+    <div id="activity-map" class="osm-map activity-map"></div>
+
+    <p class="map-note">The heat surface is calculated from changeset bounding-box centres, not every object edited in a changeset. Larger or dispersed changesets are therefore an approximation.</p>
+</section>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script id="activity-data" type="application/json">[
+{{- $pages := where .Site.RegularPages "Section" "changesets" -}}
+{{- range $index, $page := $pages -}}
+  {{- if $index }},{{ end -}}
+  {"id":{{ $page.Params.id }},"date":"{{ $page.PublishDate.Format "2006-01-02T15:04:05Z07:00" }}","bbox":[{{ $page.Params.bbox.min_lon }},{{ $page.Params.bbox.min_lat }},{{ $page.Params.bbox.max_lon }},{{ $page.Params.bbox.max_lat }}]}
+{{- end -}}
+]</script>
+<script src="{{ "js/activity-heatmap.js" | relURL }}"></script>
+{{ end }}
