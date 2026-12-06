@@ -1,6 +1,9 @@
 {{ define "main" }}
 <section>
-    <h2>Changesets in {{ .Title }}</h2>
+    <header class="page-heading">
+        <div><p class="eyebrow">Region</p><h2>{{ .Title }}</h2></div>
+        <p>Changesets assigned to this monitored boundary.</p>
+    </header>
     {{ $paginator := .Paginate (where .Site.RegularPages "Params.tags" "intersect" (slice .Title)) }}
     {{ partial "changeset-list.html" $paginator.Pages }}
     {{ partial "pagination.html" $paginator }}

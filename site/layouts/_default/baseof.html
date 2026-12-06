@@ -8,21 +8,29 @@
     <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 </head>
 <body>
-    <header>
-        <h1><a href="/">{{ .Site.Title }}</a></h1>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <h1><a href="/">{{ .Site.Title }}</a></h1>
+            <nav aria-label="Primary navigation">
+                <a href="{{ "tags/" | relLangURL }}">Regions</a>
+                <a href="{{ "about/" | relLangURL }}">About</a>
+            </nav>
+        </div>
     </header>
-    <main>
+    <main class="site-main">
         {{ block "main" . }}
         {{ end }}
     </main>
-    <footer>
-        <nav>
+    <footer class="site-footer">
+        <div>
+        <nav aria-label="Footer navigation">
             {{ range $i, $item := .Site.Menus.footer }}
                 {{ if $i }}<span aria-hidden="true"> | </span>{{ end }}
                 <a href="{{ with $item.Page }}{{ .RelPermalink }}{{ else }}{{ $item.URL }}{{ end }}">{{ $item.Name }}</a>
             {{ end }}
         </nav>
-        <p>&copy; {{ now.Format "2006" }} {{ .Site.Title }}</p>
+        <p>Changeset monitor · {{ now.Format "2006" }}</p>
+        </div>
     </footer>
 </body>
 </html>

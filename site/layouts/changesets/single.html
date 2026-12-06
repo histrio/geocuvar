@@ -4,37 +4,32 @@
 {{ $pages := .CurrentSection.Pages.ByDate }}
 
 <article class="article-content changeset-detail">
-<header class="nav-container">
+<header class="record-header">
+    <p class="eyebrow">Changeset record</p>
+    <div class="nav-container">
     {{ with $pages.Prev . }}
     <a href="{{ .RelPermalink }}" class="nav-link">&lt;&lt;</a>
     {{ else }}
     <span class="nav-spacer"></span>
     {{ end }}
 
-    <h3 class="changeset-header">Changeset #{{ .Params.id }}</h3>
+    <h2 class="changeset-header">Changeset #{{ .Params.id }}</h2>
 
     {{ with $pages.Next . }}
     <a href="{{ .RelPermalink }}" class="nav-link">&gt;&gt;</a>
     {{ else }}
     <span class="nav-spacer"></span>
     {{ end }}
+    </div>
 </header>
 
-    <div class="meta-box">
-        <div class="meta-item">
-            <strong>User:</strong> 
-            <a href="https://www.openstreetmap.org/user/{{ .Params.user }}" class="user-link">{{ .Params.user }}</a>
-        </div>
-        <div class="meta-item">
-            <strong>Date:</strong> {{ .PublishDate.Format "2006-01-02 15:04" }}
-        </div>
-        <div class="meta-item">
-            <strong>Editor:</strong> {{ .Params.created_by }}
-        </div>
-        <div class="comment-box">
-            <strong>Comment:</strong> {{ .Params.comment }}
-        </div>
-    </div>
+    <dl class="meta-box">
+        <div><dt>User</dt><dd><a href="https://www.openstreetmap.org/user/{{ .Params.user }}" class="user-link">{{ .Params.user }}</a></dd></div>
+        <div><dt>Date</dt><dd>{{ .PublishDate.Format "2006-01-02 15:04" }}</dd></div>
+        <div><dt>Editor</dt><dd>{{ .Params.created_by }}</dd></div>
+        <div><dt>Regions</dt><dd class="record-tags">{{ range $index, $tag := .Params.tags }}{{ if $index }}<span aria-hidden="true">, </span>{{ end }}<a href="{{ "tags/" | relLangURL }}{{ $tag | urlize }}">{{ $tag }}</a>{{ end }}</dd></div>
+        <div class="comment-box"><dt>Comment</dt><dd>{{ .Params.comment }}</dd></div>
+    </dl>
 
     {{ if .Params.bbox }}
     <section class="map-section">
@@ -56,29 +51,26 @@
     </p>
     {{ end }}
 
-    <section class="tools-section">
-        <div class="tools-grid">
-            <a href="https://www.openstreetmap.org/changeset/{{ .Params.id }}" class="tool-card">
-                <h3>OpenStreetMap</h3>
-                <p>View changeset</p>
-            </a>
+    <section class="tools-section" aria-labelledby="tools-heading">
+        <h3 id="tools-heading">External tools</h3>
+        <ul class="tools-grid">
+            <li><a href="https://www.openstreetmap.org/changeset/{{ .Params.id }}" class="tool-card">
+                <strong>OpenStreetMap</strong><span>View changeset</span>
+            </a></li>
 
-            <a href="https://nrenner.github.io/achavi/?changeset={{ .Params.id }}" class="tool-card">
-                <h3>Achavi</h3>
-                <p>Before/after comparison</p>
-            </a>
+            <li><a href="https://nrenner.github.io/achavi/?changeset={{ .Params.id }}" class="tool-card">
+                <strong>Achavi</strong><span>Before/after comparison</span>
+            </a></li>
             
-            <a href="https://osmcha.org/changesets/{{ .Params.id }}" class="tool-card">
-                <h3>OSMCha</h3>
-                <p>Quality assurance checks</p>
-            </a>
+            <li><a href="https://osmcha.org/changesets/{{ .Params.id }}" class="tool-card">
+                <strong>OSMCha</strong><span>Quality assurance checks</span>
+            </a></li>
 
-            <a href="https://resultmaps.neis-one.org/osm-change-viz?c={{ .Params.id }}" class="tool-card" target="_blank">
-                <h3>Change Viz</h3>
-                <p>Object-level visualization</p>
-            </a>
+            <li><a href="https://resultmaps.neis-one.org/osm-change-viz?c={{ .Params.id }}" class="tool-card" target="_blank">
+                <strong>Change Viz</strong><span>Object-level visualization</span>
+            </a></li>
 
-        </div>
+        </ul>
     </section>
 </article>
 

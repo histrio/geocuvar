@@ -1,14 +1,20 @@
 {{ define "main" }}
-<section>
-    <section>
-        <h2>Regions</h2>
+<section class="dashboard">
+    <header class="page-heading">
+        <div>
+            <p class="eyebrow">Monitoring dashboard</p>
+            <h2>Recent changesets</h2>
+        </div>
+        <p>Changes within monitored Montenegro regions.</p>
+    </header>
+    <section class="region-panel" aria-labelledby="regions-heading">
+        <h3 id="regions-heading">Regions</h3>
         <ul class="tag-list">
             {{ range $name, $taxonomy := .Site.Taxonomies.tags }}
-                <li><a href="{{ "tags/" | relLangURL }}{{ $name | urlize }}">{{ $name }}</a></li>
+                <li><a href="{{ "tags/" | relLangURL }}{{ $name | urlize }}">{{ $name }}</a> <span>{{ len $taxonomy }}</span></li>
             {{ end }}
         </ul>
     </section>
-    <h2>Recent Changesets</h2>
     {{ $paginator := .Paginate (where .Site.RegularPages "Section" "changesets") }}
     {{ partial "changeset-list.html" $paginator.Pages }}
     {{ partial "pagination.html" $paginator }}

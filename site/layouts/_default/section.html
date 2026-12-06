@@ -1,6 +1,8 @@
 {{ define "main" }}
 <section>
-    <h2>Changesets</h2>
+    <header class="page-heading">
+        <div><p class="eyebrow">Change log</p><h2>All changesets</h2></div>
+    </header>
     {{ $paginator := .Paginate .RegularPages }}
     {{ partial "changeset-list.html" $paginator.Pages }}
     {{ partial "pagination.html" $paginator }}

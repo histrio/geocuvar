@@ -1,11 +1,13 @@
 {{ define "main" }}
 <section>
-    <h2>Regions</h2>
+    <header class="page-heading">
+        <div><p class="eyebrow">Monitoring scope</p><h2>Regions</h2></div>
+    </header>
     <ul class="tag-list">
         {{ range $name, $taxonomy := .Data.Terms }}
             <li>
                 <a href="{{ "tags/" | relLangURL }}{{ $name | urlize }}">{{ $name }}</a>
-                <span class="tag-count">({{ len $taxonomy }})</span>
+                <span class="tag-count">{{ len $taxonomy }}</span>
             </li>
         {{ end }}
     </ul>

@@ -1,15 +1,21 @@
-<ul class="changeset-list">
+<ol class="changeset-list">
     {{ range . }}
         <li>
-            <div>
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                <span>{{ .Date.Format "2006-01-02" }}</span>
-            </div>
-            <div class="tags">
-                {{ range .Params.tags }}
-                    <a href="{{ "tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
-                {{ end }}
-            </div>
+            <article class="changeset-entry">
+                <header>
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                    <p class="changeset-summary">
+                        <a href="{{ .RelPermalink }}">{{ with .Params.comment }}{{ . }}{{ else }}Untitled changeset{{ end }}</a>
+                    </p>
+                </header>
+                <p class="entry-meta">
+                    <a href="{{ .RelPermalink }}">#{{ .Params.id }}</a>
+                    <span aria-hidden="true">·</span><a href="https://www.openstreetmap.org/user/{{ .Params.user }}">{{ .Params.user }}</a>
+                    {{ range .Params.tags }}
+                        <span aria-hidden="true">·</span><a href="{{ "tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                    {{ end }}
+                </p>
+            </article>
         </li>
     {{ end }}
-</ul>
+</ol>
