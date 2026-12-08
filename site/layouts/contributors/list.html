@@ -1,0 +1,64 @@
+{{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+{{ $cutoff := now.AddDate 0 0 -30 }}
+{{ $store := newScratch }}
+{{ $store.Set "contributors" (dict) }}
+{{ range where .Site.RegularPages "Section" "changesets" }}
+    {{ if ge .PublishDate $cutoff }}
+        {{ $user := .Params.user | default "Anonymous mapper" }}
+        {{ $current := index ($store.Get "contributors") $user }}
+        {{ if not $current }}{{ $current = dict "name" $user "changesets" 0 "days" (slice) "latest" .PublishDate }}{{ end }}
+        {{ $day := .PublishDate.Format "2006-01-02" }}
+        {{ $days := $current.days }}
+        {{ if not (in $days $day) }}{{ $days = $days | append $day }}{{ end }}
+        {{ $latest := $current.latest }}
+        {{ if gt .PublishDate $latest }}{{ $latest = .PublishDate }}{{ end }}
+        {{ $store.SetInMap "contributors" $user (dict "name" $user "changesets" (add $current.changesets 1) "days" $days "latest" $latest) }}
+    {{ end }}
+{{ end }}
+{{ $leaders := slice }}
+{{ range $name, $contributor := $store.Get "contributors" }}{{ $leaders = $leaders | append $contributor }}{{ end }}
+{{ $leaders = sort $leaders "changesets" "desc" }}
+
+<section class="contributors-page">
+    <header class="page-heading">
+        <div>
+            <p class="eyebrow">Local mapper community</p>
+            <h2>Contributor ratings</h2>
+        </div>
+        <p><a href="https://www.openstreetmap.org/user/new">Start mapping</a></p>
+    </header>
+
+    {{ if $leaders }}
+    <div class="leaderboard-wrap">
+        <table class="leaderboard">
+            <caption>Active contributors in the last 30 days</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Mapper</th>
+                    <th scope="col">Changesets</th>
+                    <th scope="col">Active days</th>
+                    <th scope="col">Latest contribution</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ range $index, $contributor := $leaders }}
+                <tr>
+                    <td data-label="Rank">{{ add $index 1 }}</td>
+                    <th scope="row" data-label="Mapper"><a href="https://www.openstreetmap.org/user/{{ $contributor.name | urlquery }}">{{ $contributor.name }}</a></th>
+                    <td data-label="Changesets">{{ $contributor.changesets }}</td>
+                    <td data-label="Active days">{{ len $contributor.days }}</td>
+                    <td data-label="Latest contribution"><time datetime="{{ $contributor.latest.Format "2006-01-02" }}">{{ $contributor.latest.Format "2 Jan 2006" }}</time></td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </div>
+    {{ else }}
+    <p class="empty-state">No mapped changesets were recorded in the last 30 days yet.</p>
+    {{ end }}
+
+</section>
+{{ end }}

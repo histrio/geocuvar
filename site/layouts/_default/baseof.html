@@ -14,6 +14,8 @@
             <nav aria-label="Primary navigation">
                 <a href="{{ "tags/" | relLangURL }}">Regions</a>
                 <a href="{{ "activity/" | relLangURL }}">Heatmap</a>
+                <a href="{{ "contributors/" | relLangURL }}">Ratings</a>
+                <a href="{{ "community/" | relLangURL }}">Community</a>
                 <a href="{{ "about/" | relLangURL }}">About</a>
             </nav>
         </div>
@@ -30,7 +32,7 @@
                 <a href="{{ with $item.Page }}{{ .RelPermalink }}{{ else }}{{ $item.URL }}{{ end }}">{{ $item.Name }}</a>
             {{ end }}
         </nav>
-        <p>Changeset monitor · {{ now.Format "2006" }}</p>
+        <p>Changeset monitor · <time datetime="{{ now.Format "2006-01-02T15:04:05Z07:00" }}">Last built {{ now.Format "2 Jan 2006, 15:04 MST" }}</time></p>
         </div>
     </footer>
 </body>
